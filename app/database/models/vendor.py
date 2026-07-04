@@ -1,4 +1,4 @@
-from sqlalchemy import String
+from sqlalchemy import String, Integer, Boolean, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.database import Base
@@ -31,3 +31,24 @@ class VendorDB(Base):
     supported_states: Mapped[str] = mapped_column(
         String(200)
     )
+
+    support_portal: Mapped[str] = mapped_column(
+        String(200)
+    )
+
+    sla_hours: Mapped[int] = mapped_column(
+        Integer
+    )
+
+    is_active: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True
+    )
+
+    notes: Mapped[str] = mapped_column(
+        Text
+    )
+
+    vendor_category: Mapped[str] = mapped_column(
+    String(50)
+   )

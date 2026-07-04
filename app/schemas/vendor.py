@@ -8,3 +8,8 @@ class Vendor(BaseModel):
     vendor_phone: str
     vendor_type: str
     supported_states: str
+    support_portal: str
+    sla_hours: int
+    is_active: bool
+    notes: str
+    vendor_category: str
