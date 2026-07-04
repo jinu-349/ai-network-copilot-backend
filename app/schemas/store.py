@@ -10,3 +10,4 @@ class Store( BaseModel):
     contact_name: str
     contact_email: str
     contact_number: str
+    vendor_id: str

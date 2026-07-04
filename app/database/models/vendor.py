@@ -1,12 +1,16 @@
 from sqlalchemy import String, Integer, Boolean, Text
 from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import relationship
 
 from app.database.database import Base
 
 
 class VendorDB(Base):
     __tablename__ = "vendors"
-
+    stores = relationship(
+    "StoreDB",
+    back_populates="vendors"
+)
     vendor_id: Mapped[str] = mapped_column(
         String(20),
         primary_key=True

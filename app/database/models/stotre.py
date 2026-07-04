@@ -1,5 +1,6 @@
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import ForeignKey
 from sqlalchemy.orm import relationship
 
 from app.database.database import Base
@@ -8,9 +9,12 @@ class StoreDB(Base):
     __tablename__ = "stores"
     incidents = relationship(
     "IncidentDB",
-    back_populates="store"
+    back_populates="stores"
 )
-
+    vendor = relationship(
+        "VendorDB",
+        back_populates="stores"
+    )
     store_id: Mapped[str] = mapped_column(
         String(20),
         primary_key=True
@@ -31,3 +35,4 @@ class StoreDB(Base):
     contact_email: Mapped[str] = mapped_column(String(100))
 
     contact_number: Mapped[str] = mapped_column(String(20))
+    vendor_id: Mapped[str] = mapped_column(ForeignKey("vendors.vendor_id"))
