@@ -9,7 +9,11 @@ class StoreDB(Base):
     __tablename__ = "stores"
     incidents = relationship(
     "IncidentDB",
-    back_populates="stores"
+    back_populates="store"
+)
+    assets = relationship(
+    "AssetDB",
+    back_populates="store"
 )
     vendor = relationship(
         "VendorDB",
